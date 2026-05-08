@@ -9,11 +9,7 @@
       <span v-if="tab === 'graph'" class="status">
         {{ t('app.stats', { chunks: graphData.nodes.length, links: graphData.links.length }) }}
       </span>
-      <div class="lang-switcher">
-        <button :class="['lang-btn', { active: locale === 'en' }]" @click="setLocale('en')">EN</button>
-        <span class="lang-sep">|</span>
-        <button :class="['lang-btn', { active: locale === 'pl' }]" @click="setLocale('pl')">PL</button>
-      </div>
+      <LanguageSwitcher />
 
       <!--
         TODO Task 3 — Live Graph Search
@@ -55,6 +51,7 @@
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { graphData, getChunk } from './data/mock.js'
+import LanguageSwitcher from './components/LanguageSwitcher.vue'
 import Graph from './components/Graph.vue'
 import ChunkPanel from './components/ChunkPanel.vue'
 import SourcesView from './components/SourcesView.vue'
@@ -70,10 +67,6 @@ function onSelect(slug) {
   selectedSlug.value = selectedSlug.value === slug ? null : slug
 }
 
-function setLocale(nextLocale) {
-  locale.value = nextLocale
-}
-
 watch(locale, () => {
   document.title = t('app.title')
 }, { immediate: true })
@@ -87,28 +80,4 @@ watch(selectedSlug, async (slug) => {
 })
 </script>
 
-<style scoped>
-.lang-switcher {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: auto;
-}
-.lang-btn {
-  background: none;
-  border: none;
-  color: inherit;
-  cursor: pointer;
-  font-size: 0.8rem;
-  opacity: 0.5;
-  padding: 2px 4px;
-}
-.lang-btn.active {
-  opacity: 1;
-  font-weight: bold;
-}
-.lang-sep {
-  opacity: 0.4;
-  font-size: 0.8rem;
-}
-</style>
+
