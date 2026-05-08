@@ -42,7 +42,6 @@ body {
 .status {
   font-size: 12px;
   color: #666;
-  margin-left: auto;
   white-space: nowrap;
 }
 
@@ -51,6 +50,7 @@ body {
 .tabs {
   display: flex;
   gap: 2px;
+  margin-right: auto;
 }
 
 .tab {
