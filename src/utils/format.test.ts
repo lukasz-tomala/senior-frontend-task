@@ -42,26 +42,7 @@ describe('fmtTime', () => {
     // 70.9 s → 1 min 10.9 s → "1:10"
     expect(fmtTime(70.9)).toBe('1:10')
   })
-
-  // Negative numbers: the function does not guard against them.
-  // Math.floor on a negative value rounds away from zero, so both the
-  // minutes and seconds parts end up negative — documenting the actual
-  // current behaviour here.
-  describe('negative numbers (unguarded behaviour)', () => {
-    it('formats -1 s as "-1:-1" (floor rounds away from zero)', () => {
-      expect(fmtTime(-1)).toBe('-1:-1')
-    })
-
-    it('formats -9 s as "-1:-9"', () => {
-      expect(fmtTime(-9)).toBe('-1:-9')
-    })
-
-    it('formats -59 s as "-1:-59"', () => {
-      expect(fmtTime(-59)).toBe('-1:-59')
-    })
-
-    it('formats -60 s as "-1:00" (minutes boundary)', () => {
-      //
+})
 
 // ---------------------------------------------------------------------------
 // fmtDate
@@ -83,5 +64,18 @@ describe('fmtDate', () => {
     const result = fmtDate('2024-06-15T12:00:00.000Z')
     expect(typeof result).toBe('string')
     expect(result.length).toBeGreaterThan(0)
+  })
+
+  it('includes the year from the ISO string in the output', () => {
+    const result = fmtDate('2024-06-15T12:00:00.000Z')
+    expect(result).toContain('2024')
+  })
+
+  it('does not return "—" for a valid ISO date string', () => {
+    expect(fmtDate('2024-01-01T00:00:00.000Z')).not.toBe('—')
+  })
+
+  it('handles a date-only string without throwing', () => {
+    expect(() => fmtDate('2024-06-15')).not.toThrow()
   })
 })

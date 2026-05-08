@@ -71,7 +71,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, watch } from 'vue'
 import { sources, getPart } from '../data/mock.js'
 import { fmtTime, fmtDate } from '../utils/format.js'
