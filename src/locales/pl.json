@@ -1,0 +1,43 @@
+{
+  "common": {
+    "loading": "Ładowanie…",
+    "close": "Zamknij",
+    "part": "Część"
+  },
+  "tabs": {
+    "graph": "Graf",
+    "sources": "Pliki źródłowe"
+  },
+  "app": {
+    "stats": "{chunks} fragmentów · {links} połączeń",
+    "empty": "Wybierz węzeł, aby go zbadać"
+  },
+  "chunk": {
+    "related_chunks": "Powiązane fragmenty",
+    "links_to": "Łączy z",
+    "referenced_by": "Odwołuje się do",
+    "sources": "Źródła"
+  },
+  "part_panel": {
+    "badge": "Fragment źródłowy"
+  },
+  "sources": {
+    "header": "{n} plik źródłowy | {n} pliki źródłowe | {n} plików źródłowych",
+    "parts_count": "{n} część | {n} części | {n} części",
+    "col_num": "#",
+    "col_title": "Tytuł",
+    "col_start": "Początek",
+    "col_end": "Koniec",
+    "col_duration": "Czas trwania",
+    "col_lang": "Język",
+    "meta_path": "Ścieżka",
+    "meta_sha256": "SHA-256"
+  },
+  "types": {
+    "process_stage": "Etap procesu",
+    "machine_element": "Element maszyny",
+    "machine_part": "Część maszyny",
+    "procedure": "Procedura",
+    "concept": "Pojęcie"
+  }
+}

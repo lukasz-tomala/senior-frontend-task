@@ -6,14 +6,14 @@
 <template>
   <div class="app-body">
     <div class="sources-view">
-      <div class="sources-header">{{ sources.length }} source file{{ sources.length !== 1 ? 's' : '' }}</div>
+      <div class="sources-header">{{ t('sources.header', sources.length) }}</div>
       <div class="sources-list">
         <div v-for="s in sources" :key="s.source_name" class="source-card">
           <button class="source-card-header" @click="toggle(s.source_name)">
             <div class="source-card-title">
               <span class="source-card-name">{{ s.source_name }}</span>
               <span class="source-card-meta">
-                {{ s.source_part_count }} part{{ s.source_part_count !== 1 ? 's' : '' }}
+                {{ t('sources.parts_count', s.source_part_count) }}
                 <template v-if="s.processor"> · {{ s.processor }} {{ s.processor_version }}</template>
                 · {{ fmtDate(s.processed_at) }}
               </span>
@@ -24,11 +24,11 @@
           <div v-if="expanded[s.source_name]" class="source-card-body">
             <div class="source-meta-grid">
               <template v-if="s.source_path">
-                <span class="meta-label">Path</span>
+                <span class="meta-label">{{ t('sources.meta_path') }}</span>
                 <span class="meta-value">{{ s.source_path }}</span>
               </template>
               <template v-if="s.source_sha256">
-                <span class="meta-label">SHA-256</span>
+                <span class="meta-label">{{ t('sources.meta_sha256') }}</span>
                 <span class="meta-value mono">{{ s.source_sha256 }}</span>
               </template>
             </div>
@@ -36,7 +36,12 @@
             <table v-if="s.parts.length" class="parts-table">
               <thead>
                 <tr>
-                  <th>#</th><th>Title</th><th>Start</th><th>End</th><th>Duration</th><th>Lang</th>
+                  <th>{{ t('sources.col_num') }}</th>
+                  <th>{{ t('sources.col_title') }}</th>
+                  <th>{{ t('sources.col_start') }}</th>
+                  <th>{{ t('sources.col_end') }}</th>
+                  <th>{{ t('sources.col_duration') }}</th>
+                  <th>{{ t('sources.col_lang') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -61,7 +66,7 @@
     </div>
 
     <div :class="['detail-pane', { open: !!selectedPart }]">
-      <div v-if="partLoading" class="panel-loading">Loading…</div>
+      <div v-if="partLoading" class="panel-loading">{{ t('common.loading') }}</div>
       <PartPanel
         v-else-if="partData"
         :part="partData"
@@ -73,11 +78,14 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { sources, getPart } from '../data/mock.js'
 import { fmtTime, fmtDate } from '../utils/format.js'
 import PartPanel from './PartPanel.vue'
 
-const expanded    = ref({})
+const { t } = useI18n()
+
+const expanded     = ref({})
 const selectedPart = ref(null)
 const partData    = ref(null)
 const partLoading = ref(false)

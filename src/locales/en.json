@@ -1,0 +1,43 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "close": "Close",
+    "part": "Part"
+  },
+  "tabs": {
+    "graph": "Graph",
+    "sources": "Source Files"
+  },
+  "app": {
+    "stats": "{chunks} chunks · {links} links",
+    "empty": "Select a node to explore"
+  },
+  "chunk": {
+    "related_chunks": "Related Chunks",
+    "links_to": "Links to",
+    "referenced_by": "Referenced by",
+    "sources": "Sources"
+  },
+  "part_panel": {
+    "badge": "Source Part"
+  },
+  "sources": {
+    "header": "{n} source file | {n} source files",
+    "parts_count": "{n} part | {n} parts",
+    "col_num": "#",
+    "col_title": "Title",
+    "col_start": "Start",
+    "col_end": "End",
+    "col_duration": "Duration",
+    "col_lang": "Lang",
+    "meta_path": "Path",
+    "meta_sha256": "SHA-256"
+  },
+  "types": {
+    "process_stage": "Process Stage",
+    "machine_element": "Machine Element",
+    "machine_part": "Machine Part",
+    "procedure": "Procedure",
+    "concept": "Concept"
+  }
+}

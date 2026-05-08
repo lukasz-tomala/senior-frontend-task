@@ -9,20 +9,20 @@
   <div class="chunk-panel">
     <div class="panel-header">
       <div class="panel-title">
-        <span :class="`type-badge type-${chunk.type}`">{{ typeLabel }}</span>
+        <span :class="`type-badge type-${chunk.type}`">{{ t(`types.${chunk.type}`) }}</span>
         <h2>{{ chunk.title }}</h2>
         <p v-if="chunk.summary" class="summary">{{ chunk.summary }}</p>
       </div>
-      <button class="close-btn" title="Close" @click="emit('close')">&#x2715;</button>
+      <button class="close-btn" :title="t('common.close')" @click="emit('close')">&#x2715;</button>
     </div>
 
     <div class="panel-body">
       <div v-if="chunk.body_markdown" class="markdown-content" v-html="parsedBody" />
 
       <section v-if="outLinks.length || inLinks.length" class="panel-section">
-        <h3>Related Chunks</h3>
+        <h3>{{ t('chunk.related_chunks') }}</h3>
         <div v-if="outLinks.length" class="link-group">
-          <h4>Links to</h4>
+          <h4>{{ t('chunk.links_to') }}</h4>
           <ul class="link-list">
             <li v-for="l in outLinks" :key="l.slug">
               <button class="link-btn" @click="emit('navigate', l.slug)">{{ l.title }}</button>
@@ -31,7 +31,7 @@
           </ul>
         </div>
         <div v-if="inLinks.length" class="link-group">
-          <h4>Referenced by</h4>
+          <h4>{{ t('chunk.referenced_by') }}</h4>
           <ul class="link-list">
             <li v-for="l in inLinks" :key="l.slug">
               <button class="link-btn" @click="emit('navigate', l.slug)">{{ l.title }}</button>
@@ -42,12 +42,12 @@
       </section>
 
       <section v-if="chunk.sources.length" class="panel-section">
-        <h3>Sources</h3>
+        <h3>{{ t('chunk.sources') }}</h3>
         <ul class="source-list">
           <li v-for="(s, i) in chunk.sources" :key="i" class="source-item">
             <span class="source-name">{{ s.source_name }}</span>
             <span class="source-meta">
-              Part {{ s.part_index }}{{ timeRange(s.start_seconds, s.end_seconds) }}
+              {{ t('common.part') }} {{ s.part_index }}{{ timeRange(s.start_seconds, s.end_seconds) }}
             </span>
             <p v-if="s.note" class="source-note">{{ s.note }}</p>
           </li>
@@ -59,13 +59,13 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { marked } from 'marked'
 import { fmtTime } from '../utils/format.js'
 
-// Task 1: extract to src/utils/types.js (also duplicated as TYPE_COLORS in Graph.vue)
-import { TYPE_LABELS, type ChunkType } from '../utils/types.js'
+const { t } = useI18n()
 
-function timeRange(start, end) {
+function timeRange(start: number, end: number): string {
   const s = fmtTime(start)
   const e = fmtTime(end)
   return s ? ` · ${s} – ${e}` : ''
@@ -76,8 +76,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['navigate', 'close'])
 
-const typeLabel   = computed(() => TYPE_LABELS[props.chunk.type as ChunkType] ?? props.chunk.type)
-const outLinks    = computed(() => props.chunk.links.filter(l => l.direction === 'out'))
-const inLinks     = computed(() => props.chunk.links.filter(l => l.direction === 'in'))
-const parsedBody  = computed(() => marked.parse(props.chunk.body_markdown || ''))
+const outLinks   = computed(() => props.chunk.links.filter((l: any) => l.direction === 'out'))
+const inLinks    = computed(() => props.chunk.links.filter((l: any) => l.direction === 'in'))
+const parsedBody = computed(() => marked.parse(props.chunk.body_markdown || ''))
 </script>
