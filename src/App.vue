@@ -9,6 +9,11 @@
       <span v-if="tab === 'graph'" class="status">
         {{ t('app.stats', { chunks: graphData.nodes.length, links: graphData.links.length }) }}
       </span>
+      <GraphSearch
+        v-if="tab === 'graph'"
+        :nodes="graphData.nodes"
+        @search="debouncedQuery = $event"
+      />
       <LanguageSwitcher />
 
       <!--
@@ -28,6 +33,7 @@
         <Graph
           :data="graphData"
           :selected-slug="selectedSlug"
+          :filter-query="debouncedQuery"
           @select="onSelect"
         />
       </div>
@@ -52,6 +58,7 @@ import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { graphData, getChunk } from './data/mock.js'
 import LanguageSwitcher from './components/LanguageSwitcher.vue'
+import GraphSearch from './components/GraphSearch.vue'
 import Graph from './components/Graph.vue'
 import ChunkPanel from './components/ChunkPanel.vue'
 import SourcesView from './components/SourcesView.vue'
@@ -62,6 +69,7 @@ const tab = ref('graph')
 const selectedSlug = ref(null)
 const chunk = ref(null)
 const chunkLoading = ref(false)
+const debouncedQuery = ref('')
 
 function onSelect(slug) {
   selectedSlug.value = selectedSlug.value === slug ? null : slug
@@ -79,5 +87,3 @@ watch(selectedSlug, async (slug) => {
   chunkLoading.value = false
 })
 </script>
-
-

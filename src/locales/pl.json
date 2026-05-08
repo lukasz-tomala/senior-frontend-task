@@ -8,6 +8,9 @@
     "graph": "Graf",
     "sources": "Pliki źródłowe"
   },
+  "search": {
+    "placeholder": "Szukaj węzłów…"
+  },
   "app": {
     "title": "Graf wiedzy",
     "stats": "{chunks} fragmentów · {links} połączeń",

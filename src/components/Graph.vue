@@ -18,9 +18,8 @@ import { TYPE_COLORS, DEFAULT_COLOR, type ChunkType } from '../utils/types.js'
 
 const props = defineProps({
   data:         { type: Object, default: () => ({ nodes: [], links: [] }) },
-  selectedSlug: { type: String, default: null },
-  // Task 3: add filterQuery prop here and use it in nodeCanvasObject
-  // filterQuery: { type: String, default: '' },
+  selectedSlug:  { type: String, default: null },
+  filterQuery:   { type: String, default: '' },
 })
 const emit = defineEmits(['select'])
 
@@ -34,6 +33,7 @@ function nodeColor(node: { type: string }): string {
 onMounted(() => {
   fg = ForceGraph()(containerEl.value)
     .graphData(props.data)
+    .autoPauseRedraw(false)
     .nodeId('slug')
     .nodeLabel('title')
     .linkColor(() => '#334455')
@@ -45,10 +45,11 @@ onMounted(() => {
     .onNodeClick(node => emit('select', node.slug))
     .nodeCanvasObject((node, ctx, globalScale) => {
       const isSelected = node.slug === props.selectedSlug
-      // Task 3: compute match opacity here using props.filterQuery
-      // const isMatch = !props.filterQuery ||
-      //   node.title.toLowerCase().includes(props.filterQuery.toLowerCase())
-      // ctx.globalAlpha = isMatch ? 1 : 0.15
+
+      if (props.filterQuery) {
+        const isMatch = node.title.toLowerCase().includes(props.filterQuery.toLowerCase())
+        ctx.globalAlpha = isMatch ? 1 : 0.15
+      }
 
       const color = nodeColor(node)
       const r = isSelected ? 7 : 4
@@ -74,7 +75,7 @@ onMounted(() => {
         ctx.fillText(node.title, node.x, node.y + r + fontSize + 1)
       }
 
-      // Task 3: reset ctx.globalAlpha = 1 after drawing each node
+      ctx.globalAlpha = 1
     })
     .nodeCanvasObjectMode(() => 'replace')
 
