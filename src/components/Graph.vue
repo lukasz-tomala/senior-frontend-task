@@ -9,19 +9,12 @@
   <div ref="containerEl" style="width:100%;height:100%" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import ForceGraph from 'force-graph'
 
 // Task 1: unify with TYPE_LABELS in ChunkPanel.vue → src/utils/types.js
-const TYPE_COLORS = {
-  process_stage:   '#4f8ef7',
-  machine_element: '#27ae60',
-  machine_part:    '#16a085',
-  procedure:       '#e67e22',
-  concept:         '#8e44ad',
-}
-const DEFAULT_COLOR = '#95a5a6'
+import { TYPE_COLORS, DEFAULT_COLOR, type ChunkType } from '../utils/types.js'
 
 const props = defineProps({
   data:         { type: Object, default: () => ({ nodes: [], links: [] }) },
@@ -34,8 +27,8 @@ const emit = defineEmits(['select'])
 const containerEl = ref(null)
 let fg = null
 
-function nodeColor(node) {
-  return TYPE_COLORS[node.type] || DEFAULT_COLOR
+function nodeColor(node: { type: string }): string {
+  return TYPE_COLORS[node.type as ChunkType] ?? DEFAULT_COLOR
 }
 
 onMounted(() => {

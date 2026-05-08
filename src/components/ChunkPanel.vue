@@ -63,13 +63,7 @@ import { marked } from 'marked'
 import { fmtTime } from '../utils/format.js'
 
 // Task 1: extract to src/utils/types.js (also duplicated as TYPE_COLORS in Graph.vue)
-const TYPE_LABELS = {
-  process_stage:   'Process Stage',
-  machine_element: 'Machine Element',
-  machine_part:    'Machine Part',
-  procedure:       'Procedure',
-  concept:         'Concept',
-}
+import { TYPE_LABELS, type ChunkType } from '../utils/types.js'
 
 function timeRange(start, end) {
   const s = fmtTime(start)
@@ -82,7 +76,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['navigate', 'close'])
 
-const typeLabel   = computed(() => TYPE_LABELS[props.chunk.type] || props.chunk.type)
+const typeLabel   = computed(() => TYPE_LABELS[props.chunk.type as ChunkType] ?? props.chunk.type)
 const outLinks    = computed(() => props.chunk.links.filter(l => l.direction === 'out'))
 const inLinks     = computed(() => props.chunk.links.filter(l => l.direction === 'in'))
 const parsedBody  = computed(() => marked.parse(props.chunk.body_markdown || ''))
