@@ -1,7 +1,7 @@
 <template>
   <div class="app">
     <header class="app-header">
-      <h1>Wiki Knowledge Graph</h1>
+      <h1>{{ t('app.title') }}</h1>
       <nav class="tabs">
         <button :class="['tab', { active: tab === 'graph' }]" @click="tab = 'graph'">{{ t('tabs.graph') }}</button>
         <button :class="['tab', { active: tab === 'sources' }]" @click="tab = 'sources'">{{ t('tabs.sources') }}</button>
@@ -9,6 +9,11 @@
       <span v-if="tab === 'graph'" class="status">
         {{ t('app.stats', { chunks: graphData.nodes.length, links: graphData.links.length }) }}
       </span>
+      <div class="lang-switcher">
+        <button :class="['lang-btn', { active: locale === 'en' }]" @click="setLocale('en')">EN</button>
+        <span class="lang-sep">|</span>
+        <button :class="['lang-btn', { active: locale === 'pl' }]" @click="setLocale('pl')">PL</button>
+      </div>
 
       <!--
         TODO Task 3 — Live Graph Search
@@ -64,6 +69,14 @@ const chunkLoading = ref(false)
 function onSelect(slug) {
   selectedSlug.value = selectedSlug.value === slug ? null : slug
 }
+
+function setLocale(nextLocale) {
+  locale.value = nextLocale
+}
+
+watch(locale, () => {
+  document.title = t('app.title')
+}, { immediate: true })
 
 watch(selectedSlug, async (slug) => {
   if (!slug) { chunk.value = null; return }

@@ -9,6 +9,7 @@
     "sources": "Source Files"
   },
   "app": {
+    "title": "Wiki Knowledge Graph",
     "stats": "{chunks} chunks · {links} links",
     "empty": "Select a node to explore"
   },

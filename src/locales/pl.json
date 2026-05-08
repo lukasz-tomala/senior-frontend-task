@@ -9,6 +9,7 @@
     "sources": "Pliki źródłowe"
   },
   "app": {
+    "title": "Graf wiedzy",
     "stats": "{chunks} fragmentów · {links} połączeń",
     "empty": "Wybierz węzeł, aby go zbadać"
   },
